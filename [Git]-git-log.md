@@ -1,27 +1,27 @@
 # Git log
 
 ## command [ git log ]
-`git log`
+`$ git log`
 
 　そのリポジトリでのコミットを新しい順に表示する。直近のコミットが一番上に表示される
 
-`git log -p -2`
+`$ git log -p -2`
 
 　各コミットのdiffを示す。「-2」は直近の2エントリを表示する
 
-`git log --graph --oneline`
+`$ git log --graph --oneline`
 
 　ブランチやマージの履歴をログ出力とともにアスキーグラフで表示する
 
-`git log -U1 --word-diff`
+`$ git log -U1 --word-diff`
 
 　単語単位で追加／削除を表示するオプション
 
-`git log --stat`
+`$ git log --stat`
 
 　各コミットの統計情報を表示する
 
-`git log --pretty=format:"%h - %an, %ar : %s"`
+`$ git log --pretty=format:"%h - %an, %ar : %s"`
 
 　独自フォーマットでの出力が可能
 
@@ -33,7 +33,7 @@
 　特定の日を指定することも可能。相対日付を指定することも可能
 
 （例）
-`git log --since=2.weeks`
+`$ git log --since=2.weeks`
 
 
 `--after="yyyy-mm-dd hh:mi:ss" --before="yyyy-mm-dd hh:mi:ss" --pretty=fuller`
