@@ -1,6 +1,4 @@
-# Git log
-
-## command [ git log ]
+# command [ git log ]
 `$ git log`
 
 　そのリポジトリでのコミットを新しい順に表示する。直近のコミットが一番上に表示される
@@ -26,7 +24,7 @@
 　独自フォーマットでの出力が可能
 
 
-## Another Option
+# Another Option
 
 `--since=*`
 
@@ -45,7 +43,7 @@
   --pretty=fuller`
 
 
-## Link
+# Link
 
 [失敗した時のリカバリ](https://qiita.com/muran001/items/dea2bbbaea1260098051)
 
