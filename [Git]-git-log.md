@@ -9,6 +9,10 @@
 
 　各コミットのdiffを示す。「-2」は直近の2エントリを表示する
 
+`git log --graph --oneline`
+
+　ブランチやマージの履歴をログ出力とともにアスキーグラフで表示する
+
 `git log -U1 --word-diff`
 
 　単語単位で追加／削除を表示するオプション
@@ -21,6 +25,24 @@
 
 　独自フォーマットでの出力が可能
 
+
+## Another Option
+
+`--since=*`
+
+　特定の日を指定することも可能。相対日付を指定することも可能
+
+（例）
+`git log --since=2.weeks`
+
+
+`--after="yyyy-mm-dd hh:mi:ss" --before="yyyy-mm-dd hh:mi:ss" --pretty=fuller`
+
+　日時指定
+
+（例）
+`$ git log --after="2014-04-29 00:00:00" --before="2014-04-29 23:59:59" \
+  --pretty=fuller`
 
 
 ## Link
