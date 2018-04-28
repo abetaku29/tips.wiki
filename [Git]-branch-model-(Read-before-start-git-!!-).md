@@ -16,3 +16,6 @@
 # Another point
 * Administrator ( Reviewer ) is most important.
 * Member's skill level is aslso important.
+
+# Links
+[Your Teacher](https://qiita.com/okuderap/items/0b57830d2f56d1d51692)
