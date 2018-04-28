@@ -2,6 +2,7 @@
 
 ## Install 
 `sudo -y yum install epel-release
+
 sudo -y yum install ansible`
 
 ## Links
