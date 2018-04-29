@@ -1,24 +1,32 @@
 # more than 2 boxes
 
-1. vagrant box add
+## 1. vagrant box add
+仮想環境をそれぞれ構築する。これはvagrantの基本コマンド
 
 `vagrant box add (保存するBox名) (BOXのURL)
 ` 
 
 例) 
-`vagrant box add centos65 https://github.com/2creatives/vagrant-centos/releases/download/v6.5.3/centos65-x86_64-20140116.box`
+
+`vagrant box add centos7 https://github.com/2creatives/vagrant-centos/releases/download/v6.5.3/centos65-x86_64-20140116.box`
+
+`vagrant box add freebsd http://dlang.dawg.eu/vagrant/FreeBSD-8.4-i386.box`
 
 
-2. Edit Vagrantfile
 
+## 2. Edit Vagrantfile
+vagrantの設定ファイルにそれぞれの環境情報を記載する。ここでは"centos7"と"freebsd"の2環境を構築する例。
 
+-------------------
 Vagrant.configure("2") do |config|
 
   config.vm.define "centos7" do |centos7|
 
     centos7.vm.box = "centos7"
 
-    config.vm.network "forwarded_port", guest: 80, host: 8080
+    centos7.vm.network "forwarded_port", guest: 80, host: 8080
+
+    centos7.vm.network "private_network", ip: "192.168.2.100"
 
   end
   
@@ -26,15 +34,25 @@ Vagrant.configure("2") do |config|
 
     freebsd.vm.box = "freebsd"
 
-    config.vm.network "forwarded_port", guest: 80, host: 8081
+    freebsd.vm.network "forwarded_port", guest: 80, host: 8081
+
+    freebsd.vm.network "private_network", ip: "192.168.2.200"
 
   end
 
-> 
-
-3. vagrant ssh
+-------------------
 
 
+
+## 3. Connect to vagrant host
+
+### [1] Use vagrant ssh
+  `vagrant ssh centos7`
+
+### [2] Use ssh tools
+  `ssh 192.168.2.100`
+
+vagrant環境に接続後、お互いにsshで接続することも可能。
 
 
 # Links
