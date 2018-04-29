@@ -10,7 +10,7 @@
 
 `vagrant box add centos7 https://github.com/2creatives/vagrant-centos/releases/download/v6.5.3/centos65-x86_64-20140116.box`
 
-`vagrant box add freebsd http://dlang.dawg.eu/vagrant/FreeBSD-8.4-i386.box`
+`vagrant box add samdoran/rhel7 https://vagrantcloud.com/samdoran/boxes/rhel7`
 
 
 
