@@ -8,7 +8,7 @@
 
 例) 
 
-`vagrant box add centos7 https://github.com/tommy-muehle/puppet-vagrant-boxes/releases/download/1.1.0/centos-7.0-x86_64.box`
+`vagrant box add centos7 https://github.com/CommanderK5/packer-centos-template/releases/download/0.7.2/vagrant-centos-7.2.box`
 
 `vagrant box add samdoran/rhel7 https://vagrantcloud.com/samdoran/boxes/rhel7`
 
