@@ -46,10 +46,13 @@ Vagrant.configure("2") do |config|
 
 ## 3. Connect to vagrant host
 
-### [1] Use vagrant ssh
+### [1] Up vagrant
+  `vagrant up centos7`
+
+### [2] Use vagrant ssh
   `vagrant ssh centos7`
 
-### [2] Use ssh tools
+### [3] Use ssh tools
   `ssh 192.168.2.100`
 
 vagrant環境に接続後、お互いにsshで接続することも可能。
