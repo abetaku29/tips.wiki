@@ -1,10 +1,9 @@
+![Most Famous Image](http://nvie.com/img/git-model@2x.png)
+
 # Git flow model 
   Read before start git
 
   Because if you don't know git , you will only use master btatnch
-
-# A successfull Git branching model
- See [Link](http://nvie.com/posts/a-successful-git-branching-model/) , thast's all
 
 # My model
  1. master
