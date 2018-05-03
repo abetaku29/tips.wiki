@@ -1,3 +1,6 @@
+![Ansible](https://www.skyarch.net/blog/wp-content/uploads/2017/07/ansible.jpg)
+
+
 # This is wiki for Ansible
 
 ## Install 
