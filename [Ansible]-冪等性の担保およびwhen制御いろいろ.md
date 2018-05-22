@@ -77,7 +77,7 @@ Ansibleの特徴の１つとして「冪等性」が挙げられる。
 下の例は、「apt-getでpython-aptをインストールする」処理で、  
 既にインストール済（ = 処理結果のstdoutに「is already the newest version」が含まれない場合）に  
 「changed」とする = インストールした、とするというものである。  
-書いてて思うのは、「ちょっと回りくどいなぁ」であるが、冪等性の有難さには代えられないためお口にチャック。
+書いてて思うのは、「ちょっと回りくどいなぁ」であるが、冪等性の有難さには代えられないためお口にチャック。  
 apt-getをshellするんじゃなくて、aptモジュール使えばよいじゃん、というのは分かってて書いてておりますので。念のため。
 
 **Playbook**
@@ -95,7 +95,7 @@ tasks:
 **apt.yml**
 ```
 - name: install nginx
-  sudo: yes
+  become: yes
   apt: pkg=nginx update_cache=yes
 ```
 
@@ -131,3 +131,4 @@ tasks:
     command: /sbin/shutdown -r now
     when: (ansible_distribution == "Debian" and ansible_distribution_major_version == "7")
 ```
+
