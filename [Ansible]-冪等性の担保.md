@@ -19,7 +19,7 @@ Ansibleの特徴の１つとして「冪等性」が挙げられる。
 2. changed_when
 3. failed_when
 
-### 1. notify
+## 1. notify
 処理が「changed」となった場合にのみ実行したい場合、「notify」と「handlers」を使用し、  
 「ok」となった場合は処理しないようにする方法。  
 下記の例は、「foo/barをコピーする」処理と「sample_applicationをrestart」する処理である。  
@@ -57,7 +57,7 @@ Ansibleの特徴の１つとして「冪等性」が挙げられる。
 ```
 
 
-### 2.changed_when
+## 2.changed_when
 可能な限りAnsibleのモジュールに任せた方が楽である。  
 これはtipsというよりAnsibleの大原則でもある。  
 実際にPlaybookを書いていれば分かるし、  
@@ -77,6 +77,7 @@ Ansibleの特徴の１つとして「冪等性」が挙げられる。
 既にインストール済（ = 処理結果のstdoutに「is already the newest version」が含まれない場合）に  
 「changed」とする = インストールした、とするというものである。  
 書いてて思うのは、「ちょっと回りくどいなぁ」であるが、冪等性の有難さには代えられないためお口にチャック。
+apt-getをshellするんじゃなくて、aptモジュール使えばよいじゃん、というのは分かってて書いてておりますので。念のため。
 
 **Playbook**
 ```
@@ -86,4 +87,26 @@ tasks:
     register: result
     changed_when: '"is already the newest version" not in result.stdout'
   - debug: var=result
+```
+  
+こう書こう  
+
+**apt.yml**
+```
+- name: install nginx
+  sudo: yes
+  apt: pkg=nginx update_cache=yes
+```
+
+
+## 3.failed_when
+こういう時は「failed」にしてね、という時の書き方。  
+changed_whenとは毛色が違うけど、結果のハンドリング例として書いておく。  
+
+**Playbook**
+```
+- name: this command prints FAILED when it fails
+  command: /usr/bin/example-command -x -y -z
+  register: command_result
+  failed_when: "'FAILED' in command_result.stderr"
 ```
