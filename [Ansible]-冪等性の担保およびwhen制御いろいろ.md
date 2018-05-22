@@ -18,7 +18,8 @@ Ansibleの特徴の１つとして「冪等性」が挙げられる。
 1. notify
 2. changed_when
 3. failed_when
-4. when
+4. when その1
+5. when その2
 
 ## 1. notify
 処理が「changed」となった場合にのみ実行したい場合、「notify」と「handlers」を使用し、  
@@ -115,7 +116,7 @@ changed_whenとは毛色が違うけど、結果のハンドリング例とし�
   failed_when: "'FAILED' in command_result.stderr"
 ```
 
-## 4.when
+## 4.when その1
 こうなると冪等性とは違ってくるが、whenシリーズの一環として。
 下記は、ansible_distributionによってシャットダウンするかリブートするか分けているという例。
 （そんな例はあまりないだろうけど）
@@ -132,3 +133,24 @@ tasks:
     when: (ansible_distribution == "Debian" and ansible_distribution_major_version == "7")
 ```
 
+## 5.when その2
+処理結果（success / failed）に応じて処理を分けるという例。
+これは使うかもしれない。
+
+**Playbook**
+```
+tasks:
+  - command: /bin/false
+    register: result
+    ignore_errors: True
+ 
+  - command: /bin/something
+    when: result|failed
+ 
+  # In older versions of ansible use |success, now both are valid but succeeded uses the correct tense.
+  - command: /bin/something_else
+    when: result|succeeded
+ 
+  - command: /bin/still/something_else
+    when: result|skipped
+```
