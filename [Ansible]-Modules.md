@@ -1,6 +1,5 @@
-# 概要
-Ansibleは、Moduleの使い方が「肝」であると言っても過言ではない。
-色んな紹介サイトがあるが、自分でまとめて自分で使えるようにする。
+## 格言
+Ansibleの「肝」はModuleである。
 
 ## **求められる（事が多い）要件**
 
@@ -13,11 +12,11 @@ Ansibleは、Moduleの使い方が「肝」であると言っても過言では�
 
 エンジニアと名乗るからには、全てを満たすのだ。
 
-# モジュール一覧（A to Z）
+## モジュール一覧（A to Z）
 
 よく使う／使ったことがあるモジュールを列挙する。
 
-## AWS
+### AWS
 
 [Official Documents](http://docs.ansible.com/ansible/latest/modules/list_of_cloud_modules.html)
 
